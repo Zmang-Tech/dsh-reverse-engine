@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.5 — 2026-12-04
+
+- Fix the offline plugin zip rejected by the DSH plugin upload as
+  "unsafe path or symbolic link": Windows `Compress-Archive` wrote backslash
+  entry names, so the release zip now uses a POSIX builder with `/` names,
+  explicit directory entries, and regular-file Unix modes (matching
+  `dsh-gitlab-flow`).
+- Build the plugin zip in CI and release with the same `scripts/build_zip.py`
+  so local and published artifacts are identical in layout.
+- Remove older local `dist` zips that used the unsafe Windows layout.
+
 ## 0.1.4 — 2026-12-04
 
 - Add `PARAMETERS.md`: a complete, field-by-field reference for all 274 tools
