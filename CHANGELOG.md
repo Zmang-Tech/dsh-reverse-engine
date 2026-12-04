@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6 — 2026-12-04
+
+- Document the offline-zip install path and why the POSIX zip is required; the
+  README no longer says the package is unpublished.
+- Refresh the bundled zip with the corrected README.
+
 ## 0.1.5 — 2026-12-04
 
 - Fix the offline plugin zip rejected by the DSH plugin upload as

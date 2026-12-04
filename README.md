@@ -46,11 +46,17 @@ MCP protocol. See [NOTICE](NOTICE).
 ## Install
 
 ```bash
-# From npm (once published)
-# Plugins → Add plugin → Install from npm → dsh-reverse-engine
+# From npm
+npm install dsh-reverse-engine
+# or: Plugins → Add plugin → Install from npm → dsh-reverse-engine
 
 # Local checkout
 # Plugins → Add plugin → choose this directory
+
+# Offline zip
+# Upload dist/dsh-reverse-engine-v0.1.6.zip, or extract it and add the folder.
+# The zip uses POSIX entry names; zips made with Windows Compress-Archive are
+# rejected by the upload validator as unsafe paths.
 ```
 
 Enable the bundle, open a new session, and use the **Reverse engineering** entry

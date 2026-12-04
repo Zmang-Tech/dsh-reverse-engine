@@ -41,11 +41,17 @@ Node.js、技能与分析引擎是否就绪的地方。
 ## 安装
 
 ```bash
-# npm（发布后）
-# Plugins → Add plugin → Install from npm → dsh-reverse-engine
+# 从 npm 安装
+npm install dsh-reverse-engine
+# 或：插件 → 添加插件 → 从 npm 安装 → dsh-reverse-engine
 
 # 本地目录
-# Plugins → Add plugin → 选择本目录
+# 插件 → 添加插件 → 选择本目录
+
+# 离线 zip
+# 上传 dist/dsh-reverse-engine-v0.1.6.zip，或解压后添加文件夹。
+# 该 zip 使用 POSIX 路径；Windows Compress-Archive 生成的 zip 会被上传
+# 校验器判定为不安全路径。
 ```
 
 启用 bundle，新建会话，在左侧边栏打开「逆向工程」。

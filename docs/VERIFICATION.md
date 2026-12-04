@@ -7,6 +7,7 @@ This release was exercised on Windows 11 with DeepSeek Harness Desktop
 
 | Check | Result |
 |---|---|
+| `python scripts/build_zip.py` | 41 entries, POSIX `/` paths, explicit directory entries, regular-file Unix modes, required package files, and no `..`, absolute, or symlink entries |
 | `node --test tests/` | 36 passing tests: engine handshake/catalog/call/timeout/cancel, settings, catalog search and exposure, JSON routes, Host registration, client module and dictionaries, provider-guide structure and rendering, parameter descriptions and the generated reference |
 | `node scripts/validate.mjs` | Package manifest, exports, locales, icon, catalog metadata, client list, provider guides, parameter descriptions, `PARAMETERS.md` coverage, usage images, and patch validated |
 | `npm pack` | 27 files, about 70 kB tarball, no tests or scratch files |
