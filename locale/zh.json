@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "逆向工程",
+    "description": "在 DeepSeek Harness 中本地运行 REA。侧边栏控制台显示引擎与 Node 运行时状态，可搜索并执行全部 274 个 REA 分析工具（原生二进制、JavaScript/Electron、.NET、APK、固件、抓包与证据工作流），安装 reverse-engineer-anything 技能，查看分析引擎（Ghidra / IDA / Hopper / Kuna）就绪情况，并把同一个本地 MCP 引擎一键注册到 Claude Code、Codex、Cursor、Gemini CLI、Qwen Code、OpenCode 等 43 个 Agent 客户端。目标文件与分析结果只保留在本机；原生分析引擎使用用户自行配置的安装，插件不代为安装。"
+  }
+}

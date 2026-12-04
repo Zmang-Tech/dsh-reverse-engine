@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Reverse engineering",
+    "description": "Run REA locally from DeepSeek Harness. The sidebar console shows the engine and Node runtime status, searches and runs all 274 REA analysis tools (native binaries, JavaScript/Electron, .NET, APK, firmware, captures, and evidence workflows), installs the reverse-engineer-anything skill, reports analysis-provider readiness, and registers the same local MCP engine with 43 agent clients such as Claude Code, Codex, Cursor, Gemini CLI, Qwen Code, and OpenCode. Targets and results stay on this machine. Native providers (Ghidra, IDA, Hopper, Kuna) use the installation the user configures; the plugin does not install them."
+  }
+}

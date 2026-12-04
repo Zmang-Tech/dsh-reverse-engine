@@ -1,0 +1,79 @@
+{
+  "name": "dsh-reverse-engine",
+  "version": "0.1.0",
+  "description": "REA reverse-engineering workspace for DeepSeek Harness: an agent-side tool bridge for 274 local analysis operations plus a sidebar console with engine status, a runnable tool catalog, and one-click MCP registration for 43 agent clients.",
+  "license": "Apache-2.0",
+  "author": "Zmang-Tech",
+  "type": "module",
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://github.com/Zmang-Tech/dsh-reverse-engine#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zmang-Tech/dsh-reverse-engine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zmang-Tech/dsh-reverse-engine/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "reverse-engineering",
+    "rea",
+    "mcp",
+    "binary-analysis",
+    "decompiler",
+    "electron",
+    "ghidra",
+    "ida"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "check": "node scripts/validate.mjs && node --test tests/",
+    "prepublishOnly": "npm run check"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "dependencies": {
+    "rea-agents": "7.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

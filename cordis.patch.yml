@@ -1,0 +1,6 @@
+# dsh-reverse-engine bundle: the row loads the Host half (runtime bridge,
+# JSON routes, and the agent tools); `dsh.client` in package.json makes the Web
+# app load client.js, which registers the sidebar console.
+- insert:
+    - id: reverse-engineer
+      name: dsh-reverse-engine

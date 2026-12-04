@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Reverse engineering">
+  <defs>
+    <linearGradient id="dshre-ring" x1="6" y1="4" x2="30" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5b7cfa"/>
+      <stop offset="1" stop-color="#3f5bd6"/>
+    </linearGradient>
+    <linearGradient id="dshre-node" x1="10" y1="9" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2ec4b6"/>
+      <stop offset="1" stop-color="#159a8e"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.6 22.4 11.9 27.9" stroke="#9fb2f4" stroke-width="2.2" opacity="0.55"/>
+    <path d="M18.2 24.1 15.9 28.7" stroke="#9fb2f4" stroke-width="2.2" opacity="0.55"/>
+    <circle cx="15" cy="14.6" r="8.6" stroke="url(#dshre-ring)" stroke-width="2.6"/>
+    <path d="M21.4 21 28.3 27.9" stroke="url(#dshre-ring)" stroke-width="3.1"/>
+    <path d="M10.9 14.1h8.2M15 9.9v8.4" stroke="url(#dshre-node)" stroke-width="1.6" opacity="0.75"/>
+    <circle cx="10.9" cy="14.1" r="1.75" fill="url(#dshre-node)" stroke="none"/>
+    <circle cx="19.1" cy="14.1" r="1.75" fill="url(#dshre-node)" stroke="none"/>
+    <circle cx="15" cy="9.9" r="1.75" fill="url(#dshre-node)" stroke="none"/>
+    <circle cx="15" cy="18.3" r="1.75" fill="#ffffff" stroke="url(#dshre-node)" stroke-width="1.5"/>
+  </g>
+</svg>

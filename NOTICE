@@ -1,0 +1,49 @@
+dsh-reverse-engine
+Copyright 2026 Zmang-Tech
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product integrates with REA, an independently developed project
+distributed under the MIT License:
+
+  REA — Reverse Engineer Anything
+  https://github.com/morluto/rea
+  Copyright (c) 2026 morluto
+
+The plugin does not vendor or modify REA source code. It declares the published
+`rea-agents` npm package as a runtime dependency, resolves it at runtime, and
+communicates with its public MCP stdio protocol. It also asks that package to
+install its bundled `reverse-engineer-anything` skill when the user explicitly
+requests it, and to write per-client MCP registrations on request.
+
+REA's MIT license text:
+
+  MIT License
+
+  Copyright (c) 2026 morluto
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+The catalog metadata in lib/rea-catalog.json (tool-to-family names and counts)
+was generated from the installed `rea-agents` 7.0.0 package to group live tools
+in the console. The supported-client list in lib/rea-clients.json was generated
+from REA's public documentation table. Both are data derived from the public
+package and are refreshed when the pinned dependency changes.
+
+DeepSeek Harness is a separate product; this plugin uses its documented bundle,
+tool, route, and client-slot extension points and does not include Harness code.

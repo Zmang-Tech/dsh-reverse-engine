@@ -1,0 +1,177 @@
+{
+  "count": 43,
+  "clients": [
+    {
+      "id": "claude_code",
+      "label": "Claude Code"
+    },
+    {
+      "id": "claude_desktop",
+      "label": "Claude Desktop"
+    },
+    {
+      "id": "codex",
+      "label": "Codex"
+    },
+    {
+      "id": "cursor",
+      "label": "Cursor"
+    },
+    {
+      "id": "codebuddy",
+      "label": "CodeBuddy"
+    },
+    {
+      "id": "cline",
+      "label": "Cline CLI"
+    },
+    {
+      "id": "gemini_cli",
+      "label": "Gemini CLI"
+    },
+    {
+      "id": "windsurf",
+      "label": "Windsurf"
+    },
+    {
+      "id": "devin",
+      "label": "Devin"
+    },
+    {
+      "id": "opencode",
+      "label": "OpenCode"
+    },
+    {
+      "id": "antigravity",
+      "label": "Antigravity"
+    },
+    {
+      "id": "copilot_cli",
+      "label": "GitHub Copilot"
+    },
+    {
+      "id": "commandcode",
+      "label": "Command Code"
+    },
+    {
+      "id": "qwen_code",
+      "label": "Qwen Code"
+    },
+    {
+      "id": "kimi",
+      "label": "Kimi Code"
+    },
+    {
+      "id": "vscode",
+      "label": "VS Code (Local harness)"
+    },
+    {
+      "id": "grok_build",
+      "label": "Grok Build"
+    },
+    {
+      "id": "omp",
+      "label": "OMP"
+    },
+    {
+      "id": "pi",
+      "label": "Pi"
+    },
+    {
+      "id": "hermes",
+      "label": "Hermes"
+    },
+    {
+      "id": "qoder",
+      "label": "Qoder"
+    },
+    {
+      "id": "droid",
+      "label": "Factory Droid"
+    },
+    {
+      "id": "trae",
+      "label": "Trae"
+    },
+    {
+      "id": "workbuddy",
+      "label": "WorkBuddy"
+    },
+    {
+      "id": "lm_studio",
+      "label": "LM Studio"
+    },
+    {
+      "id": "zcode",
+      "label": "ZCode"
+    },
+    {
+      "id": "dsh",
+      "label": "DeepSeek Harness"
+    },
+    {
+      "id": "freebuff",
+      "label": "FreeBuff"
+    },
+    {
+      "id": "cline_vscode",
+      "label": "Cline VS Code extension"
+    },
+    {
+      "id": "cline_vscode_insiders",
+      "label": "Cline in VS Code Insiders"
+    },
+    {
+      "id": "cline_vscodium",
+      "label": "Cline in VSCodium"
+    },
+    {
+      "id": "cline_cursor",
+      "label": "Cline in Cursor"
+    },
+    {
+      "id": "cline_windsurf",
+      "label": "Cline in Windsurf"
+    },
+    {
+      "id": "kiro",
+      "label": "Kiro"
+    },
+    {
+      "id": "mastracode",
+      "label": "Mastra Code"
+    },
+    {
+      "id": "zed",
+      "label": "Zed"
+    },
+    {
+      "id": "amp",
+      "label": "Amp"
+    },
+    {
+      "id": "mcporter",
+      "label": "MCPorter"
+    },
+    {
+      "id": "fx",
+      "label": "fx"
+    },
+    {
+      "id": "junie",
+      "label": "Junie"
+    },
+    {
+      "id": "goose",
+      "label": "Goose"
+    },
+    {
+      "id": "kilo",
+      "label": "Kilo Code"
+    },
+    {
+      "id": "vibe",
+      "label": "Mistral Vibe CLI"
+    }
+  ]
+}

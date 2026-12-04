@@ -1,0 +1,68 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - name: Clone source
+        run: |
+          ref="${{ github.ref_name }}"
+          if [ -z "$ref" ] || [ "$ref" = "main" ] || [ "$ref" = "dev" ]; then ref="dev"; fi
+          git clone --depth 1 --branch "$ref" "https://github.com/${{ github.repository }}.git" .
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Validate
+        run: |
+          node scripts/validate.mjs
+          node --test --test-timeout=60000 tests/
+
+      - name: Build plugin and source zips
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          folder="dsh-reverse-engine-$version"
+          mkdir -p "dist/$folder"
+          cp -R index.js client.js lib locale docs cordis.patch.yml icon.svg \
+            package.json README.md README.zh-CN.md CHANGELOG.md LICENSE NOTICE "dist/$folder/"
+          cd dist
+          zip -r "dsh-reverse-engine-v$version.zip" "$folder"
+          cd ..
+          git archive --format=zip --output="dist/dsh-reverse-engine-v$version-source.zip" HEAD
+          ls -lh dist
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          tag="${{ github.ref_name }}"
+          if ! echo "$tag" | grep -q '^v'; then tag="v$version"; fi
+          gh release create "$tag" \
+            "dist/dsh-reverse-engine-v$version.zip" \
+            "dist/dsh-reverse-engine-v$version-source.zip" \
+            --title "dsh-reverse-engine $tag" \
+            --notes-file CHANGELOG.md \
+            --target "${{ github.sha }}" || \
+          gh release upload "$tag" \
+            "dist/dsh-reverse-engine-v$version.zip" \
+            "dist/dsh-reverse-engine-v$version-source.zip" --clobber
+
+      - name: Publish to npm
+        if: ${{ env.NPM_TOKEN != '' }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public

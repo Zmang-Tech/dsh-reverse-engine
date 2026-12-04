@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone source
+        run: |
+          repo="${{ github.event.pull_request.head.repo.full_name || github.repository }}"
+          ref="${{ github.event.pull_request.head.ref || github.ref_name }}"
+          git clone --depth 1 --branch "$ref" "https://github.com/$repo.git" .
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Package validation
+        run: node scripts/validate.mjs
+
+      - name: Syntax check
+        run: |
+          node --check index.js
+          node --check client.js
+          for file in lib/*.js scripts/*.mjs tests/*.mjs tests/fixtures/*.mjs; do node --check "$file"; done
+
+      - name: Tests
+        run: node --test --test-timeout=60000 tests/
+
+      - name: Build plugin zip
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          folder="dsh-reverse-engine-$version"
+          mkdir -p "dist/$folder"
+          cp -R index.js client.js lib locale docs cordis.patch.yml icon.svg \
+            package.json README.md README.zh-CN.md CHANGELOG.md LICENSE NOTICE "dist/$folder/"
+          cd dist
+          zip -r "dsh-reverse-engine-v$version.zip" "$folder"
+          unzip -l "dsh-reverse-engine-v$version.zip"
