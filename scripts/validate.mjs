@@ -33,6 +33,7 @@ for (const file of [
   'locale/zh.json',
   'lib/rea-catalog.json',
   'lib/rea-clients.json',
+  'lib/provider-guides.json',
   'docs/ARCHITECTURE.md',
   'docs/CONTRACT.md',
 ]) {
@@ -75,6 +76,21 @@ check(Array.isArray(catalog.families) && catalog.families.length >= 15, 'catalog
 
 const clients = JSON.parse(readFileSync(path.join(root, 'lib/rea-clients.json'), 'utf8'))
 check(Array.isArray(clients.clients) && clients.clients.length >= 40, 'client metadata needs the supported client list')
+
+const guides = JSON.parse(readFileSync(path.join(root, 'lib/provider-guides.json'), 'utf8'))
+for (const id of ['ghidra', 'ida', 'hopper', 'kuna']) {
+  const guide = guides.providers?.[id]
+  check(Boolean(guide), `provider guides need ${id}`)
+  if (!guide) continue
+  check(typeof guide.requirements?.zh === 'string' && typeof guide.requirements?.en === 'string', `${id} needs bilingual requirements`)
+  check(/^https:\/\//.test(guide.official ?? ''), `${id} needs an official https link`)
+  check(/^https:\/\//.test(guide.docs ?? ''), `${id} needs an REA docs https link`)
+  for (const platform of ['windows', 'macos', 'linux']) {
+    const entry = (guide.platforms ?? []).find(item => item.id === platform)
+    check(Boolean(entry), `${id} needs a ${platform} guide`)
+    if (entry) check(Array.isArray(entry.steps) && entry.steps.length > 0, `${id}/${platform} needs steps`)
+  }
+}
 
 const patch = readFileSync(path.join(root, 'cordis.patch.yml'), 'utf8')
 check(/id:\s*reverse-engineer/.test(patch), 'patch row id must be reverse-engineer')

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.1 — 2026-12-04
+
+- Fix primary button contrast: button ink now uses the theme's inverted label
+  token, so white-on-white buttons in the dark theme are readable.
+- Fix page scrolling: the console fills the main panel and scrolls vertically,
+  so long Settings, Clients, and provider-guide content is reachable.
+- Add an installation guide for every native engine (Ghidra, IDA, Hopper, Kuna)
+  with Windows, macOS, and Linux tabs, bilingual steps, copyable commands and
+  registration snippets, environment requirements, verification, and limits.
+- Expose the guides from `GET /api/rea/providers` and cover them with 33 tests.
+
 ## 0.1.0 — 2026-12-04
 
 - First release.

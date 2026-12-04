@@ -7,7 +7,8 @@
 插件拥有一个本地 REA 引擎（`rea-agents`，MIT 许可），并通过三种方式使用：
 
 - **侧边栏控制台**：引擎与 Node.js 运行时状态、完整 274 个工具的目录与可执行
-  JSON 参数编辑、6 个引导式工作流、分析引擎就绪情况、实时日志。
+  JSON 参数编辑、6 个引导式工作流、分析引擎就绪情况与 Windows/macOS/Linux
+  逐平台安装教程、实时日志。
 - **DeepSeek Harness 工具**：`rea_tools`、`rea_call`、`rea_status`、
   `rea_workflow`，以及 11 个核心 REA 工具的原名注册
   （`binary_session`、`open_binary`、`inspect_artifact`、`analyze_function` 等）。

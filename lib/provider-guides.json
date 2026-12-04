@@ -1,0 +1,502 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-04",
+  "providers": {
+    "ghidra": {
+      "official": "https://github.com/NationalSecurityAgency/ghidra/releases",
+      "docs": "https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md#ghidra",
+      "requirements": {
+        "zh": "Ghidra 12.2 或更新版本；64 位完整 JDK 25 或更新版本；主机架构匹配的 native decompiler。Ghidra 12.1 不被接受。",
+        "en": "Ghidra 12.2 or newer; a 64-bit full JDK 25 or newer; a native decompiler matching the host architecture. Ghidra 12.1 is rejected."
+      },
+      "env": ["GHIDRA_INSTALL_DIR", "JAVA_HOME"],
+      "platforms": [
+        {
+          "id": "windows",
+          "label": { "zh": "Windows", "en": "Windows" },
+          "steps": [
+            {
+              "zh": "安装 64 位 JDK 25（推荐 Eclipse Temurin），并确认安装目录。Ghidra 12.2 要求 JDK 25，旧版 JDK 会被 doctor 拒绝。",
+              "en": "Install a 64-bit JDK 25 (Eclipse Temurin is recommended) and note its directory. Ghidra 12.2 requires JDK 25; older JDKs are rejected by doctor."
+            },
+            {
+              "zh": "从官方 Releases 下载 Ghidra 12.2+ 的 zip，解压到固定目录，例如 D:\\tools\\ghidra_12.2_PUBLIC。不要指向 zip 或上层目录。",
+              "en": "Download the Ghidra 12.2+ zip from the official releases page and extract it to a stable directory, for example D:\\tools\\ghidra_12.2_PUBLIC. Do not point at the zip or its parent."
+            },
+            {
+              "zh": "在插件「设置 → 分析引擎环境变量」加入下面两行并保存；或在 PowerShell 执行 setx 后重启 DeepSeek Harness。",
+              "en": "Add the two lines below under Settings → Analysis provider environment and save; or run setx in PowerShell and restart DeepSeek Harness."
+            },
+            {
+              "zh": "回到「概览 → 分析引擎」点「检查」。首次原生分析会由 REA 启动 analyzeHeadless，可能需要数分钟。",
+              "en": "Return to Overview → Analysis providers and select Check. The first native analysis starts analyzeHeadless and can take minutes."
+            }
+          ],
+          "commands": [
+            {
+              "label": { "zh": "安装 Temurin 25（示例）", "en": "Install Temurin 25 (example)" },
+              "shell": "powershell",
+              "text": "winget install --id EclipseAdoptium.Temurin.25.JDK -e"
+            },
+            {
+              "label": { "zh": "写入环境变量（路径按实际安装修改）", "en": "Set environment variables (adjust paths)" },
+              "shell": "powershell",
+              "text": "setx JAVA_HOME \"C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.1.8-hotspot\"\nsetx GHIDRA_INSTALL_DIR \"D:\\tools\\ghidra_12.2_PUBLIC\""
+            }
+          ],
+          "notes": [
+            {
+              "zh": "Windows P0 只读：可分析 PE x86 / x86-64 / ARMNT / ARM64，但不能写回函数名、注释或类型。",
+              "en": "Windows P0 is read-only: it analyzes PE x86 / x86-64 / ARMNT / ARM64 but cannot write function names, comments, or types."
+            },
+            {
+              "zh": "GHIDRA_INSTALL_DIR 必须指向包含 support\\analyzeHeadless.bat 的目录；JAVA_HOME 必须是 64 位完整 JDK。",
+              "en": "GHIDRA_INSTALL_DIR must contain support\\analyzeHeadless.bat; JAVA_HOME must be a 64-bit full JDK."
+            }
+          ]
+        },
+        {
+          "id": "macos",
+          "label": { "zh": "macOS", "en": "macOS" },
+          "steps": [
+            {
+              "zh": "安装 JDK 25（可用 Homebrew Temurin cask），并让 JAVA_HOME 指向它。",
+              "en": "Install JDK 25 (the Homebrew Temurin cask works) and point JAVA_HOME at it."
+            },
+            {
+              "zh": "下载并解压 Ghidra 12.2+ 到 ~/tools/ghidra_12.2_PUBLIC，确认 support/analyzeHeadless 存在且可执行。",
+              "en": "Download and extract Ghidra 12.2+ to ~/tools/ghidra_12.2_PUBLIC and confirm support/analyzeHeadless exists and is executable."
+            },
+            {
+              "zh": "在「设置 → 分析引擎环境变量」加入 GHIDRA_INSTALL_DIR 与 JAVA_HOME，或写入 ~/.zshrc 后重启 DSH。",
+              "en": "Add GHIDRA_INSTALL_DIR and JAVA_HOME under Settings → Analysis provider environment, or add them to ~/.zshrc and restart DSH."
+            },
+            {
+              "zh": "在「分析引擎」点「检查」。若 macOS 阻止首次运行，请在系统设置中允许 Ghidra 的启动。",
+              "en": "Select Check under Analysis providers. If macOS blocks the first launch, allow Ghidra in System Settings."
+            }
+          ],
+          "commands": [
+            {
+              "label": { "zh": "安装 JDK 25", "en": "Install JDK 25" },
+              "shell": "bash",
+              "text": "brew install --cask temurin@25"
+            },
+            {
+              "label": { "zh": "配置环境变量", "en": "Configure environment" },
+              "shell": "bash",
+              "text": "export JAVA_HOME=$(/usr/libexec/java_home -v 25)\nexport GHIDRA_INSTALL_DIR=\"$HOME/tools/ghidra_12.2_PUBLIC\"\necho 'export GHIDRA_INSTALL_DIR=\"$HOME/tools/ghidra_12.2_PUBLIC\"' >> ~/.zshrc"
+            }
+          ],
+          "notes": [
+            {
+              "zh": "Apple Silicon 必须使用 arm64 版 JDK 与 Ghidra native decompiler；通过 Rosetta 运行的 JDK 会被拒绝。",
+              "en": "Apple silicon needs an arm64 JDK and Ghidra native decompiler; a JDK running under Rosetta is rejected."
+            },
+            {
+              "zh": "REA 不会替你修改 Gatekeeper 隔离属性；首次运行被拦截时请手动放行。",
+              "en": "REA does not change Gatekeeper quarantine attributes; allow the app manually if the first launch is blocked."
+            }
+          ]
+        },
+        {
+          "id": "linux",
+          "label": { "zh": "Linux", "en": "Linux" },
+          "steps": [
+            {
+              "zh": "安装 64 位 JDK 25。发行版仓库没有 25 时，使用 Adoptium Temurin 25 的 apt/yum 仓库。",
+              "en": "Install a 64-bit JDK 25. If the distribution does not package 25, use the Adoptium Temurin 25 apt/yum repository."
+            },
+            {
+              "zh": "下载并解压 Ghidra 12.2+ 到 ~/tools/ghidra_12.2_PUBLIC，确认 support/analyzeHeadless 可执行。",
+              "en": "Download and extract Ghidra 12.2+ to ~/tools/ghidra_12.2_PUBLIC and confirm support/analyzeHeadless is executable."
+            },
+            {
+              "zh": "在插件「设置 → 分析引擎环境变量」加入 GHIDRA_INSTALL_DIR 与 JAVA_HOME；保存后重启引擎。",
+              "en": "Add GHIDRA_INSTALL_DIR and JAVA_HOME under Settings → Analysis provider environment, save, and restart the engine."
+            },
+            {
+              "zh": "确认系统有 procps 的 ps（REA 用它校验进程归属），然后点「检查」。",
+              "en": "Make sure a procps-compatible ps is installed (REA uses it to verify process ownership), then select Check."
+            }
+          ],
+          "commands": [
+            {
+              "label": { "zh": "安装 JDK 与 procps（Debian/Ubuntu 示例）", "en": "Install JDK and procps (Debian/Ubuntu example)" },
+              "shell": "bash",
+              "text": "sudo apt update\nsudo apt install -y openjdk-25-jdk procps\n# 若仓库没有 openjdk-25-jdk，请按 Adoptium 官方说明添加 Temurin 25 源"
+            },
+            {
+              "label": { "zh": "解压并配置", "en": "Extract and configure" },
+              "shell": "bash",
+              "text": "mkdir -p \"$HOME/tools\"\nunzip ghidra_12.2_PUBLIC_*.zip -d \"$HOME/tools\"\nexport GHIDRA_INSTALL_DIR=\"$HOME/tools/ghidra_12.2_PUBLIC\"\nexport JAVA_HOME=/usr/lib/jvm/temurin-25-jdk-amd64"
+            }
+          ],
+          "notes": [
+            {
+              "zh": "官方 Ghidra 发布包只带 Windows/Linux x64 的 native decompiler。Linux ARM64 需要按 Ghidra 的 native component 文档自行构建，否则 doctor 会报告 decompiler 缺失或不兼容。",
+              "en": "Official Ghidra archives ship native decompilers only for Windows and Linux x64. Linux ARM64 must build the native components as documented, or doctor reports them missing or incompatible."
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "zh": "保存后在控制台点「检查」，或运行：rea doctor --provider ghidra --json。状态应为 available，而不是 not_configured。",
+        "en": "After saving, select Check in the console or run: rea doctor --provider ghidra --json. The status should be available, not not_configured."
+      }
+    },
+    "ida": {
+      "official": "https://hex-rays.com/ida-pro",
+      "docs": "https://github.com/morluto/rea/blob/main/docs/providers/ida-provider.md",
+      "requirements": {
+        "zh": "IDA Pro 或 IDA Free（需自备许可证），以及一个上游 IDA MCP 服务。REA 不安装、不激活、不授权 IDA。",
+        "en": "IDA Pro or IDA Free with your own license, plus an upstream IDA MCP server. REA does not install, activate, or license IDA."
+      },
+      "env": ["REA_IDA_MCP_CONFIG", "REA_ANALYSIS_PROVIDER"],
+      "platforms": [
+        {
+          "id": "windows",
+          "label": { "zh": "Windows", "en": "Windows" },
+          "steps": [
+            {
+              "zh": "安装并激活 IDA（Pro 或 Free），确认能打开目标数据库。",
+              "en": "Install and activate IDA (Pro or Free) and confirm it can open your target database."
+            },
+            {
+              "zh": "选择上游 MCP：mrexodia/ida-pro-mcp（GUI attached 或 headless supervisor）、官方 HexRaysSA/ida-mcp（IDA 9.4+），或 IDA Free 的 ida-free-mcp。按其 README 安装并启动。",
+              "en": "Choose an upstream MCP: mrexodia/ida-pro-mcp (attached GUI or headless supervisor), the official HexRaysSA/ida-mcp (IDA 9.4+), or ida-free-mcp for IDA Free. Install and start it per its README."
+            },
+            {
+              "zh": "把注册 JSON 保存到固定路径，例如 D:\\analysis\\ida-mcp.json。attached 模式必须写 \"protocol\": \"native\"。",
+              "en": "Save the registration JSON to a stable path, for example D:\\analysis\\ida-mcp.json. Attached mode must declare \"protocol\": \"native\"."
+            },
+            {
+              "zh": "在「设置 → 分析引擎环境变量」加入 REA_IDA_MCP_CONFIG=...，可选 REA_ANALYSIS_PROVIDER=ida；保存并重启引擎后点「检查」。",
+              "en": "Add REA_IDA_MCP_CONFIG=... under Settings → Analysis provider environment, optionally REA_ANALYSIS_PROVIDER=ida, save, restart, then select Check."
+            }
+          ],
+          "commands": [
+            {
+              "label": { "zh": "设置环境变量（PowerShell）", "en": "Set environment (PowerShell)" },
+              "shell": "powershell",
+              "text": "$env:REA_IDA_MCP_CONFIG = 'D:\\analysis\\ida-mcp.json'\n$env:REA_ANALYSIS_PROVIDER = 'ida'"
+            }
+          ],
+          "snippets": [
+            {
+              "label": { "zh": "attached GUI 注册示例", "en": "Attached GUI registration" },
+              "language": "json",
+              "text": "{\n  \"mode\": \"attached\",\n  \"protocol\": \"native\",\n  \"url\": \"http://127.0.0.1:13337/mcp\"\n}"
+            },
+            {
+              "label": { "zh": "headless supervisor 注册示例", "en": "Headless supervisor registration" },
+              "language": "json",
+              "text": "{\n  \"command\": \"idalib-mcp\",\n  \"args\": [\"--stdio\", \"--max-workers\", \"1\"],\n  \"mode\": \"headless\"\n}"
+            }
+          ],
+          "notes": [
+            {
+              "zh": "headless 模式要求 mrexodia/ida-pro-mcp 的 database-supervisor API（idb_open / idb_list / idb_close）；旧的 1.4 attached 协议已被拒绝。",
+              "en": "Headless mode requires the mrexodia/ida-pro-mcp database-supervisor API (idb_open / idb_list / idb_close); the old 1.4 attached protocol is rejected."
+            },
+            {
+              "zh": "IDA Free 走独立的 ida-free-mcp 原生插件；该插件可能监听 0.0.0.0，请用防火墙限制访问。",
+              "en": "IDA Free uses the separate ida-free-mcp native plugin; it may listen on 0.0.0.0, so restrict access with the host firewall."
+            }
+          ]
+        },
+        {
+          "id": "macos",
+          "label": { "zh": "macOS", "en": "macOS" },
+          "steps": [
+            {
+              "zh": "安装并激活 IDA（Pro 或 Free）。",
+              "en": "Install and activate IDA (Pro or Free)."
+            },
+            {
+              "zh": "按上游 README 安装所选 MCP（ida-pro-mcp、官方 Hex-Rays IDA MCP，或 ida-free-mcp），并确认它能在本机启动。",
+              "en": "Install the chosen MCP per its README (ida-pro-mcp, the official Hex-Rays IDA MCP, or ida-free-mcp) and confirm it starts on this machine."
+            },
+            {
+              "zh": "保存注册 JSON 到绝对路径，例如 ~/analysis/ida-mcp.json；attached 模式同样需要 \"protocol\": \"native\"。",
+              "en": "Save the registration JSON to an absolute path, for example ~/analysis/ida-mcp.json; attached mode also needs \"protocol\": \"native\"."
+            },
+            {
+              "zh": "在插件「设置 → 分析引擎环境变量」加入 REA_IDA_MCP_CONFIG，保存后重启引擎并「检查」。",
+              "en": "Add REA_IDA_MCP_CONFIG under Settings → Analysis provider environment, save, restart the engine, and select Check."
+            }
+          ],
+          "commands": [
+            {
+              "label": { "zh": "设置环境变量", "en": "Set environment" },
+              "shell": "bash",
+              "text": "export REA_IDA_MCP_CONFIG=\"$HOME/analysis/ida-mcp.json\"\nexport REA_ANALYSIS_PROVIDER=ida"
+            }
+          ],
+          "snippets": [
+            {
+              "label": { "zh": "attached GUI 注册示例", "en": "Attached GUI registration" },
+              "language": "json",
+              "text": "{\n  \"mode\": \"attached\",\n  \"protocol\": \"native\",\n  \"url\": \"http://127.0.0.1:13337/mcp\"\n}"
+            },
+            {
+              "label": { "zh": "官方 Hex-Rays 注册示例（IDA 9.4+）", "en": "Official Hex-Rays registration (IDA 9.4+)" },
+              "language": "json",
+              "text": "{\n  \"command\": \"ida-mcp\",\n  \"args\": [\"stdio\", \"--agent=rea\"],\n  \"mode\": \"headless\",\n  \"protocol\": \"hexrays\"\n}"
+            }
+          ],
+          "notes": [
+            {
+              "zh": "官方 Hex-Rays 模式要求 IDA 9.4+、idalib、Python 3.11+，以及 PATH 上的 uv 与 git。",
+              "en": "Official Hex-Rays mode requires IDA 9.4+, idalib, Python 3.11+, and uv plus git on PATH."
+            }
+          ]
+        },
+        {
+          "id": "linux",
+          "label": { "zh": "Linux", "en": "Linux" },
+          "steps": [
+            {
+              "zh": "安装并激活 IDA（Pro 或 Free），确认许可证与 GUI/idalib 可用。",
+              "en": "Install and activate IDA (Pro or Free) and confirm the license and GUI/idalib work."
+            },
+            {
+              "zh": "按上游 README 安装所选 MCP；headless 模式需要 database-supervisor API 或官方 Hex-Rays 的 idalib。",
+              "en": "Install the chosen MCP per its README; headless mode needs the database-supervisor API or the official Hex-Rays idalib."
+            },
+            {
+              "zh": "保存注册 JSON 到绝对路径，在插件环境变量中加入 REA_IDA_MCP_CONFIG，保存并重启引擎。",
+              "en": "Save the registration JSON to an absolute path, add REA_IDA_MCP_CONFIG to the plugin environment, save, and restart the engine."
+            },
+            {
+              "zh": "点「检查」。REA 只读取上游服务状态，不会启动 IDA GUI 或修改数据库。",
+              "en": "Select Check. REA only reads upstream status; it does not launch the IDA GUI or modify a database."
+            }
+          ],
+          "commands": [
+            {
+              "label": { "zh": "设置环境变量", "en": "Set environment" },
+              "shell": "bash",
+              "text": "export REA_IDA_MCP_CONFIG=/absolute/path/to/ida-mcp.json\nexport REA_ANALYSIS_PROVIDER=ida"
+            }
+          ],
+          "snippets": [
+            {
+              "label": { "zh": "headless supervisor 注册示例", "en": "Headless supervisor registration" },
+              "language": "json",
+              "text": "{\n  \"command\": \"idalib-mcp\",\n  \"args\": [\"--stdio\", \"--max-workers\", \"1\"],\n  \"mode\": \"headless\",\n  \"env\": { \"IDADIR\": \"/opt/ida\" }\n}"
+            }
+          ],
+          "notes": [
+            {
+              "zh": "headless REA 与上游 supervisor 必须共享主机文件系统和路径语法；Windows supervisor 需要 Windows 上的 REA。",
+              "en": "Headless REA and the upstream supervisor must share the host filesystem and path syntax; a Windows supervisor needs REA on Windows."
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "zh": "点「检查」，或运行 rea doctor --provider ida --json。doctor 会报告 registration 是否可读、上游是否可达。",
+        "en": "Select Check or run rea doctor --provider ida --json. Doctor reports whether the registration is readable and the upstream is reachable."
+      }
+    },
+    "hopper": {
+      "official": "https://www.hopperapp.com/",
+      "docs": "https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md#hopper",
+      "requirements": {
+        "zh": "Hopper 是独立商业软件，需要自备许可证（可使用 demo）。仅支持 macOS 与 Linux；Windows 不支持。",
+        "en": "Hopper is separate commercial software with its own license (a demo exists). macOS and Linux only; Windows is unsupported."
+      },
+      "env": ["HOPPER_LAUNCHER_PATH"],
+      "platforms": [
+        {
+          "id": "windows",
+          "label": { "zh": "Windows", "en": "Windows" },
+          "unsupported": true,
+          "steps": [
+            {
+              "zh": "REA 的 Hopper 集成不支持 Windows。请改用 Ghidra（Windows P0 只读）或 IDA。",
+              "en": "REA's Hopper integration does not support Windows. Use Ghidra (Windows P0, read-only) or IDA instead."
+            }
+          ],
+          "commands": [],
+          "notes": []
+        },
+        {
+          "id": "macos",
+          "label": { "zh": "macOS", "en": "macOS" },
+          "steps": [
+            {
+              "zh": "安装 Hopper（官网下载或 Homebrew cask），首次启动时选择 demo 或激活许可证。",
+              "en": "Install Hopper (official download or Homebrew cask) and choose demo or activate your license on first launch."
+            },
+            {
+              "zh": "REA 会自动发现标准安装位置；非标准位置时设置 HOPPER_LAUNCHER_PATH 指向应用内的 hopper 可执行文件。",
+              "en": "REA detects the standard installation; for a custom location set HOPPER_LAUNCHER_PATH to the hopper executable inside the app."
+            },
+            {
+              "zh": "在插件环境变量中保存路径，重启引擎后点「检查」。",
+              "en": "Save the path in the plugin environment, restart the engine, and select Check."
+            }
+          ],
+          "commands": [
+            {
+              "label": { "zh": "安装并配置", "en": "Install and configure" },
+              "shell": "bash",
+              "text": "brew install --cask hopper\nexport HOPPER_LAUNCHER_PATH=\"/Applications/Hopper Disassembler.app/Contents/MacOS/hopper\""
+            }
+          ],
+          "notes": [
+            {
+              "zh": "Hopper 需要图形会话；REA 会通过启动器创建文档，不会附加到已打开的文档。",
+              "en": "Hopper needs a GUI session; REA creates a document through the launcher and does not attach to an existing one."
+            }
+          ]
+        },
+        {
+          "id": "linux",
+          "label": { "zh": "Linux", "en": "Linux" },
+          "steps": [
+            {
+              "zh": "从官网下载 x86_64 的 .deb / .rpm / Arch 包并安装；官方 Linux 包只有 x86_64。",
+              "en": "Download the x86_64 .deb / .rpm / Arch package from the official site and install it; official Linux packages are x86_64 only."
+            },
+            {
+              "zh": "确认 hopper 可执行文件路径；非标准位置时设置 HOPPER_LAUNCHER_PATH。",
+              "en": "Confirm the hopper executable path; set HOPPER_LAUNCHER_PATH if it is non-standard."
+            },
+            {
+              "zh": "在插件环境变量中保存路径，重启引擎后点「检查」。",
+              "en": "Save the path in the plugin environment, restart the engine, and select Check."
+            }
+          ],
+          "commands": [
+            {
+              "label": { "zh": "Debian/Ubuntu 安装示例", "en": "Debian/Ubuntu install example" },
+              "shell": "bash",
+              "text": "sudo apt install ./hopper*.deb\nexport HOPPER_LAUNCHER_PATH=/usr/bin/hopper"
+            }
+          ],
+          "notes": [
+            {
+              "zh": "Linux ARM64 没有官方 Hopper 包，请改用 Ghidra。",
+              "en": "There is no official Hopper package for Linux ARM64; use Ghidra instead."
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "zh": "点「检查」，或运行 rea doctor --provider hopper --json。Hopper 需要可用的图形会话。",
+        "en": "Select Check or run rea doctor --provider hopper --json. Hopper needs a usable GUI session."
+      }
+    },
+    "kuna": {
+      "official": "https://github.com/Noelo-Lab/kuna",
+      "docs": "https://github.com/morluto/rea/blob/main/docs/kuna-provider.md",
+      "requirements": {
+        "zh": "Kuna 1.1000（REA 推荐并验证的版本），一个 kuna 可执行文件。REA 不下载、不安装、不更新 Kuna。",
+        "en": "Kuna 1.1000 (REA's recommended verified release), as a single kuna executable. REA does not download, install, or update Kuna."
+      },
+      "env": ["REA_KUNA_COMMAND", "KUNA_SPECS", "SLEIGHHOME"],
+      "platforms": [
+        {
+          "id": "windows",
+          "label": { "zh": "Windows", "en": "Windows" },
+          "steps": [
+            {
+              "zh": "按 Noelo-Lab/kuna 的上游 README 获取或构建 Kuna 1.1000，确认 kuna.exe --version 可用。",
+              "en": "Obtain or build Kuna 1.1000 per the Noelo-Lab/kuna README and confirm kuna.exe --version works."
+            },
+            {
+              "zh": "在插件「设置 → 分析引擎环境变量」加入 REA_KUNA_COMMAND 指向 kuna.exe 的绝对路径。",
+              "en": "Add REA_KUNA_COMMAND with the absolute path to kuna.exe under Settings → Analysis provider environment."
+            },
+            {
+              "zh": "保存并重启引擎，然后在「分析引擎」点「检查」。",
+              "en": "Save and restart the engine, then select Check under Analysis providers."
+            }
+          ],
+          "commands": [
+            {
+              "label": { "zh": "设置路径", "en": "Set the path" },
+              "shell": "powershell",
+              "text": "setx REA_KUNA_COMMAND \"D:\\tools\\kuna\\kuna.exe\""
+            }
+          ],
+          "notes": [
+            {
+              "zh": "源码构建的 Kuna 还需要 KUNA_SPECS 或 SLEIGHHOME；发布版通常自带规格。",
+              "en": "A source-built Kuna also needs KUNA_SPECS or SLEIGHHOME; release builds usually carry their specs."
+            }
+          ]
+        },
+        {
+          "id": "macos",
+          "label": { "zh": "macOS", "en": "macOS" },
+          "steps": [
+            {
+              "zh": "获取或构建 Kuna 1.1000，确认 kuna --version 可执行；REA 的 1.1000 实机验证在 macOS arm64 上完成。",
+              "en": "Obtain or build Kuna 1.1000 and confirm kuna --version runs; REA's 1.1000 real-provider checks ran on macOS arm64."
+            },
+            {
+              "zh": "把绝对路径写入插件环境变量 REA_KUNA_COMMAND；源码构建时同时设置 KUNA_SPECS 或 SLEIGHHOME。",
+              "en": "Set the absolute path in the plugin environment as REA_KUNA_COMMAND; for a source build also set KUNA_SPECS or SLEIGHHOME."
+            },
+            {
+              "zh": "保存、重启引擎并点「检查」。",
+              "en": "Save, restart the engine, and select Check."
+            }
+          ],
+          "commands": [
+            {
+              "label": { "zh": "设置路径", "en": "Set the path" },
+              "shell": "bash",
+              "text": "export REA_KUNA_COMMAND=\"$HOME/tools/kuna/kuna\"\n# 源码构建时按需设置：\n# export KUNA_SPECS=\"$HOME/tools/kuna/specs\""
+            }
+          ],
+          "notes": [
+            {
+              "zh": "Kuna 是静态分析器，不执行目标；版本探针会报告未验证的发行版。",
+              "en": "Kuna is static and never executes the target; the version probe reports unverified releases."
+            }
+          ]
+        },
+        {
+          "id": "linux",
+          "label": { "zh": "Linux", "en": "Linux" },
+          "steps": [
+            {
+              "zh": "获取或构建 Kuna 1.1000，确认 kuna --version 可执行，并保证运行依赖完整。",
+              "en": "Obtain or build Kuna 1.1000, confirm kuna --version works, and make sure its runtime dependencies are present."
+            },
+            {
+              "zh": "在插件环境变量中把 REA_KUNA_COMMAND 指向可执行文件的绝对路径。",
+              "en": "Point REA_KUNA_COMMAND at the absolute executable path in the plugin environment."
+            },
+            {
+              "zh": "保存、重启引擎并点「检查」。",
+              "en": "Save, restart the engine, and select Check."
+            }
+          ],
+          "commands": [
+            {
+              "label": { "zh": "设置路径", "en": "Set the path" },
+              "shell": "bash",
+              "text": "export REA_KUNA_COMMAND=/opt/kuna/kuna\nexport KUNA_SPECS=/opt/kuna/specs"
+            }
+          ],
+          "notes": [
+            {
+              "zh": "REA 只接受可执行的常规文件；相对路径按 REA 工作目录解析。",
+              "en": "REA accepts only an executable regular file; relative paths resolve against REA's working directory."
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "zh": "点「检查」，或运行 rea doctor --provider kuna --json。可用时 installation 检查通过。",
+        "en": "Select Check or run rea doctor --provider kuna --json. The installation check passes when it is usable."
+      }
+    }
+  }
+}

@@ -26,7 +26,7 @@ be objects. Every response is one envelope:
 | POST | `/api/rea/prompt` | `{ name, arguments? }` | Rendered workflow `text`. |
 | GET | `/api/rea/clients` | `refresh=1` | 43 clients with `state`, `detected`, `configPath`; skill status. |
 | POST | `/api/rea/clients` | `{ action: "preview" \| "register", client }` or `{ action: "register-detected" }` | REA dry-run plan or setup result. |
-| GET | `/api/rea/providers` | `refresh=1` | Provider candidates, selected provider, capability groups. |
+| GET | `/api/rea/providers` | `refresh=1` | Provider candidates, selected provider, capability groups, and per-provider Windows/macOS/Linux installation guides. |
 | GET | `/api/rea/doctor` | `refresh=1` | Summarized `rea doctor`: checks, skill, registrations, catalog. |
 | GET | `/api/rea/cli` | `refresh=1` | 217 CLI commands parsed from `rea --llms`. |
 | GET | `/api/rea/logs` | — | `activity`, structured `logs`, `stderr`, engine snapshot. |

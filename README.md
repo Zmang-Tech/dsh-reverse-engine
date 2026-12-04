@@ -8,7 +8,8 @@ The plugin owns one local [REA](https://github.com/morluto/rea) engine
 
 - **Sidebar console** — engine and Node.js runtime status, the complete
   274-tool catalog with a runnable JSON editor, REA's six guided workflows,
-  analysis-provider readiness, and the live engine log.
+  analysis-provider readiness with per-engine Windows/macOS/Linux installation
+  guides, and the live engine log.
 - **DeepSeek Harness tools** — `rea_tools`, `rea_call`, `rea_status`,
   `rea_workflow`, plus the 11 core REA tools under their canonical names
   (`binary_session`, `open_binary`, `inspect_artifact`, `analyze_function`, …).

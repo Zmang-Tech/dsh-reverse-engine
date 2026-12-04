@@ -67,6 +67,18 @@ window.__ModuleLoader__.load({
       'overview.providers': '分析引擎',
       'overview.providersHint': 'Ghidra、IDA、Hopper、Kuna 由用户自行安装配置；插件只读取就绪状态。',
       'overview.providerEmpty': '点击「检查」读取当前分析引擎就绪情况。',
+      'providers.showGuide': '安装教程',
+      'providers.hideGuide': '收起教程',
+      'providers.guideTitle': '安装与配置教程',
+      'providers.steps': '安装步骤',
+      'providers.commands': '命令',
+      'providers.snippets': '配置示例',
+      'providers.verify': '验证',
+      'providers.notes': '说明与限制',
+      'providers.official': '官方网站',
+      'providers.docs': 'REA 文档',
+      'providers.env': '需要设置',
+      'providers.unsupported': '当前平台不支持该引擎，请按步骤中的替代方案操作。',
       'overview.selected': '当前选择',
       'overview.installRuntime': '安装 REA 运行时',
       'overview.installHint': '当前没有找到 rea-agents 包。安装会把固定版本下载到插件数据目录。',
@@ -222,6 +234,18 @@ window.__ModuleLoader__.load({
       'overview.providers': 'Analysis providers',
       'overview.providersHint': 'Ghidra, IDA, Hopper, and Kuna are installed and configured by the user; the plugin only reports readiness.',
       'overview.providerEmpty': 'Select Check to read the current provider readiness.',
+      'providers.showGuide': 'Installation guide',
+      'providers.hideGuide': 'Hide guide',
+      'providers.guideTitle': 'Install and configure',
+      'providers.steps': 'Steps',
+      'providers.commands': 'Commands',
+      'providers.snippets': 'Configuration',
+      'providers.verify': 'Verify',
+      'providers.notes': 'Notes and limits',
+      'providers.official': 'Official site',
+      'providers.docs': 'REA docs',
+      'providers.env': 'Environment',
+      'providers.unsupported': 'This engine is not supported on this platform; follow the alternative in the steps.',
       'overview.selected': 'Selected',
       'overview.installRuntime': 'Install REA runtime',
       'overview.installHint': 'The rea-agents package was not found. Installing downloads the pinned release into the plugin data directory.',
@@ -323,7 +347,7 @@ window.__ModuleLoader__.load({
     }
 
     const CSS = `
-.re-page { min-height: 100%; padding: var(--dsh-frame-top-clearance, 48px) 32px 56px; box-sizing: border-box; color: var(--dsw-alias-label-primary); }
+.re-page { flex: 1 1 auto; height: 100%; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: var(--dsh-frame-top-clearance, 48px) 32px 56px; box-sizing: border-box; color: var(--dsw-alias-label-primary); }
 .re-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; container-type: inline-size; }
 .re-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .re-titlebar { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -346,8 +370,8 @@ window.__ModuleLoader__.load({
 .re-btn { appearance: none; border: 0.5px solid var(--dsw-alias-border-l2); background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); border-radius: 8px; padding: 7px 13px; font-size: 13px; line-height: 18px; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; }
 .re-btn:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); }
 .re-btn:disabled { opacity: .55; cursor: not-allowed; }
-.re-btn-primary { background: var(--dsw-alias-button-primary-fill); border-color: transparent; color: var(--dsw-alias-label-on-color); font-weight: 500; }
-.re-btn-primary:hover:not(:disabled) { background: var(--dsw-alias-button-primary-hover); }
+.re-btn-primary { background: var(--dsw-alias-button-primary-fill); border-color: transparent; color: var(--dsw-alias-label-primary-inverted); font-weight: 600; }
+.re-btn-primary:hover:not(:disabled) { background: var(--dsw-alias-button-primary-hover); color: var(--dsw-alias-label-primary-inverted); }
 .re-btn-danger { color: var(--dsw-alias-state-error-primary); }
 .re-btn-sm { padding: 4px 9px; font-size: 12px; border-radius: 7px; }
 .re-btn-ghost { background: transparent; border-color: transparent; color: var(--dsw-alias-label-secondary); }
@@ -440,6 +464,30 @@ window.__ModuleLoader__.load({
 .re-log-level[data-level="warn"] { color: var(--dsw-alias-state-warn-primary); }
 .re-log-level { color: var(--dsw-alias-label-tertiary); }
 .re-log-msg { min-width: 0; overflow-wrap: anywhere; color: var(--dsw-alias-label-secondary); }
+.re-guide { margin-top: 10px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: 10px; background: var(--dsw-alias-bg-base); padding: 12px 14px; }
+.re-guide-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.re-guide-title { font-size: 13px; font-weight: 600; }
+.re-guide-req { margin: 4px 0 0; font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-tertiary); }
+.re-guide-tabs { display: flex; gap: 4px; margin: 10px 0 6px; flex-wrap: wrap; }
+.re-guide-tab { appearance: none; border: 0.5px solid var(--dsw-alias-border-l2); background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-secondary); border-radius: 7px; padding: 4px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+.re-guide-tab[aria-selected="true"] { border-color: var(--dsw-alias-brand-primary); color: var(--dsw-alias-label-primary); font-weight: 600; }
+.re-guide-section { margin-top: 10px; }
+.re-guide-label { margin: 0 0 5px; font-size: 12px; font-weight: 600; color: var(--dsw-alias-label-secondary); }
+.re-guide-list { margin: 0; padding-left: 20px; font-size: 12px; line-height: 19px; color: var(--dsw-alias-label-secondary); }
+.re-guide-list li { margin-bottom: 5px; }
+.re-guide-notes { margin: 0; padding-left: 18px; font-size: 11px; line-height: 17px; color: var(--dsw-alias-label-tertiary); }
+.re-cmd { border: 0.5px solid var(--dsw-alias-border-l1); border-radius: 8px; margin-top: 6px; overflow: hidden; background: var(--dsw-alias-bg-layer-1); }
+.re-cmd-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 9px; background: var(--dsw-alias-bg-layer-2); font-size: 11px; color: var(--dsw-alias-label-tertiary); }
+.re-cmd-body { margin: 0; padding: 8px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; line-height: 17px; color: var(--dsw-alias-label-secondary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.re-link { color: var(--dsw-alias-link); text-decoration: none; font-size: 12px; }
+.re-link:hover { text-decoration: underline; }
+.re-guide-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.re-provider-list { display: flex; flex-direction: column; margin-top: 6px; }
+.re-provider-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 0.5px solid var(--dsw-alias-border-l1); }
+.re-provider-main { min-width: 0; }
+.re-provider-name { font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.re-provider-status { font-size: 11px; font-weight: 400; color: var(--dsw-alias-label-tertiary); }
+.re-provider-actions { flex: none; }
 .re-footer { display: flex; justify-content: space-between; gap: 12px; color: var(--dsw-alias-label-caption); font-size: 11px; line-height: 16px; flex-wrap: wrap; }
 .re-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .re-skeleton { height: 180px; border-radius: 12px; background: var(--dsw-alias-bg-layer-2); animation: re-pulse 1.4s ease-in-out infinite; }
@@ -502,6 +550,24 @@ window.__ModuleLoader__.load({
 
     function formatNumber(value) {
       return typeof value === 'number' ? value.toLocaleString() : '—'
+    }
+
+    function preferredLanguageIsChinese() {
+      const language = typeof navigator !== 'undefined' ? String(navigator.language ?? '') : ''
+      return /^zh/i.test(language)
+    }
+
+    function pickLocalized(value) {
+      if (value === null || value === undefined) return ''
+      if (typeof value === 'string') return value
+      return preferredLanguageIsChinese() ? (value.zh ?? value.en ?? '') : (value.en ?? value.zh ?? '')
+    }
+
+    function detectPlatform() {
+      const platform = typeof navigator !== 'undefined' ? String(navigator.platform ?? '') + ' ' + String(navigator.userAgent ?? '') : ''
+      if (/win/i.test(platform)) return 'windows'
+      if (/mac|darwin/i.test(platform)) return 'macos'
+      return 'linux'
     }
 
     function copyText(value) {
@@ -655,12 +721,75 @@ window.__ModuleLoader__.load({
         h('span', { className: 're-row-desc' }, props.tool.title || props.tool.description))
     }
 
+    function ProviderGuide(props) {
+      const { t, toast, guide, platform, onPlatform } = props
+      const platforms = guide?.platforms ?? []
+      const active = platforms.find(item => item.id === platform) ?? platforms[0]
+      if (!active) return null
+      const copy = value => copyText(value).then(() => toast(t('action.copied'), 'success'))
+      const commandBlocks = (active.commands ?? []).map((command, index) => h('div', { key: 'cmd-' + index, className: 're-cmd' },
+        h('div', { className: 're-cmd-head' },
+          h('span', null, pickLocalized(command.label) || command.shell || ''),
+          h(Button, { small: true, variant: 'ghost', icon: 'copy', onClick: () => copy(command.text) }, t('action.copy'))),
+        h('pre', { className: 're-cmd-body' }, command.text)))
+      const snippetBlocks = (active.snippets ?? []).map((snippet, index) => h('div', { key: 'snippet-' + index, className: 're-cmd' },
+        h('div', { className: 're-cmd-head' },
+          h('span', null, pickLocalized(snippet.label) || snippet.language || ''),
+          h(Button, { small: true, variant: 'ghost', icon: 'copy', onClick: () => copy(snippet.text) }, t('action.copy'))),
+        h('pre', { className: 're-cmd-body' }, snippet.text)))
+      return h('div', { className: 're-guide' },
+        h('div', { className: 're-guide-head' },
+          h('div', { style: { minWidth: 0 } },
+            h('div', { className: 're-guide-title' }, t('providers.guideTitle')),
+            h('p', { className: 're-guide-req' }, pickLocalized(guide.requirements))),
+          h(Button, { small: true, variant: 'ghost', onClick: props.onClose }, t('action.close'))),
+        h('div', { className: 're-guide-tabs', role: 'tablist' },
+          platforms.map(item => h('button', {
+            key: item.id,
+            type: 'button',
+            role: 'tab',
+            className: 're-guide-tab',
+            'aria-selected': item.id === active.id,
+            onClick: () => onPlatform(item.id),
+          }, pickLocalized(item.label)))),
+        active.unsupported
+          ? h(Notice, { level: 'warn' }, t('providers.unsupported'))
+          : null,
+        h('div', { className: 're-guide-section' },
+          h('p', { className: 're-guide-label' }, t('providers.steps')),
+          h('ol', { className: 're-guide-list' }, (active.steps ?? []).map((step, index) => h('li', { key: index }, pickLocalized(step))))),
+        commandBlocks.length
+          ? h('div', { className: 're-guide-section' },
+              h('p', { className: 're-guide-label' }, t('providers.commands')),
+              commandBlocks)
+          : null,
+        snippetBlocks.length
+          ? h('div', { className: 're-guide-section' },
+              h('p', { className: 're-guide-label' }, t('providers.snippets')),
+              snippetBlocks)
+          : null,
+        h('div', { className: 're-guide-section' },
+          h('p', { className: 're-guide-label' }, t('providers.verify')),
+          h('p', { className: 're-hint' }, pickLocalized(guide.verify))),
+        (active.notes ?? []).length
+          ? h('div', { className: 're-guide-section' },
+              h('p', { className: 're-guide-label' }, t('providers.notes')),
+              h('ul', { className: 're-guide-notes' }, active.notes.map((note, index) => h('li', { key: index }, pickLocalized(note)))))
+          : null,
+        h('div', { className: 're-guide-links' },
+          guide.official ? h('a', { className: 're-link', href: guide.official, target: '_blank', rel: 'noreferrer' }, t('providers.official')) : null,
+          guide.docs ? h('a', { className: 're-link', href: guide.docs, target: '_blank', rel: 'noreferrer' }, t('providers.docs')) : null,
+          (guide.env ?? []).length ? h('span', { className: 're-hint' }, t('providers.env') + ': ' + guide.env.join(', ')) : null))
+    }
+
     function Overview(props) {
       const { t, state, onAction, onRefresh, onInstall, busy, toast } = props
       const engine = state?.engine
       const runtime = state?.runtime
       const [providers, setProviders] = useState(null)
       const [providerBusy, setProviderBusy] = useState(false)
+      const [guideOpen, setGuideOpen] = useState(null)
+      const [guidePlatform, setGuidePlatform] = useState(detectPlatform())
       const loadProviders = useCallback(async () => {
         setProviderBusy(true)
         try {
@@ -752,9 +881,29 @@ window.__ModuleLoader__.load({
                     key: candidate.id,
                     tone: candidate.selected ? 'success' : candidate.status === 'available' ? 'success' : candidate.code === 'unsupported_host' ? 'idle' : 'warn',
                   }, candidate.name + (candidate.selected ? ' · ' + t('overview.selected') : '')))),
-                h('div', null, (providers.candidates ?? []).map(candidate => h('div', { key: candidate.id, style: { marginTop: '6px' } },
-                  h('div', { className: 're-kv-label' }, candidate.name + ' · ' + (candidate.status ?? '?') + (candidate.code ? ' · ' + candidate.code : '')),
-                  h('div', { className: 're-hint' }, candidate.reason ?? candidate.remediation ?? '')))))
+                h('div', { className: 're-provider-list' }, (providers.candidates ?? []).map(candidate => {
+                  const guide = providers.guides?.[candidate.id]
+                  return h('div', { key: candidate.id, className: 're-provider-row' },
+                    h('div', { className: 're-provider-main' },
+                      h('div', { className: 're-provider-name' },
+                        candidate.name,
+                        h('span', { className: 're-provider-status' }, (candidate.status ?? '?') + (candidate.code ? ' · ' + candidate.code : ''))),
+                      h('div', { className: 're-hint' }, candidate.reason ?? candidate.remediation ?? '')),
+                    h('div', { className: 're-provider-actions' },
+                      guide
+                        ? h(Button, { small: true, onClick: () => setGuideOpen(guideOpen === candidate.id ? null : candidate.id) }, guideOpen === candidate.id ? t('providers.hideGuide') : t('providers.showGuide'))
+                        : null))
+                })),
+                guideOpen && providers.guides?.[guideOpen]
+                  ? h(ProviderGuide, {
+                      t,
+                      toast,
+                      guide: providers.guides[guideOpen],
+                      platform: guidePlatform,
+                      onPlatform: setGuidePlatform,
+                      onClose: () => setGuideOpen(null),
+                    })
+                  : null)
             : h('p', { className: 're-hint' }, t('overview.providerEmpty'))),
         h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '14px' } },
           h(Card, { title: t('overview.activity') },
@@ -1479,7 +1628,7 @@ window.__ModuleLoader__.load({
 
     return {
       inject: ['slots', 'locale'],
-      __test: { App, Overview, ToolsTab, ClientsTab, WorkflowsTab, SettingsTab, LogsTab, sampleValue, ZH, EN },
+      __test: { App, Overview, ProviderGuide, ToolsTab, ClientsTab, WorkflowsTab, SettingsTab, LogsTab, sampleValue, pickLocalized, ZH, EN },
       apply(ctx) {
         ctx.effect(function () {
           return ctx.locale.register(NS, { zh: ZH, en: EN })

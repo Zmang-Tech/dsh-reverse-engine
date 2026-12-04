@@ -166,6 +166,46 @@ test('overview renders the returned state', () => {
   assert.match(tree, /C:\/rea/)
 })
 
+test('provider guide renders OS tabs, steps, and commands', () => {
+  const mod = loadModule()
+  const guide = {
+    official: 'https://example.invalid/engine',
+    docs: 'https://example.invalid/docs',
+    requirements: { zh: '需要引擎 1.0', en: 'Requires engine 1.0' },
+    env: ['ENGINE_HOME'],
+    platforms: [
+      {
+        id: 'windows',
+        label: { zh: 'Windows', en: 'Windows' },
+        steps: [{ zh: '第一步：安装', en: 'Step one: install' }],
+        commands: [{ label: { zh: '安装命令', en: 'Install command' }, shell: 'powershell', text: 'setx ENGINE_HOME "C:\\engine"' }],
+        notes: [{ zh: 'Windows 注意事项', en: 'Windows note' }],
+      },
+      {
+        id: 'macos',
+        label: { zh: 'macOS', en: 'macOS' },
+        steps: [{ zh: 'macOS 步骤', en: 'macOS step' }],
+        commands: [{ label: { zh: '命令', en: 'Command' }, shell: 'bash', text: 'export ENGINE_HOME=/opt/engine' }],
+      },
+      { id: 'linux', label: { zh: 'Linux', en: 'Linux' }, steps: [{ zh: 'Linux 步骤', en: 'Linux step' }], commands: [] },
+    ],
+    verify: { zh: '运行 doctor', en: 'Run doctor' },
+  }
+  const t = (key, params) => {
+    const template = mod.__test.EN[key] ?? key
+    if (!params) return template
+    return Object.keys(params).reduce((text, name) => text.split(`{${name}}`).join(String(params[name])), template)
+  }
+  const windows = render(mod.__test.ProviderGuide({ t, toast: () => {}, guide, platform: 'windows', onPlatform: () => {}, onClose: () => {} }))
+  assert.match(windows, /Step one: install/)
+  assert.match(windows, /setx ENGINE_HOME/)
+  assert.match(windows, /Windows note/)
+  assert.match(windows, /ENGINE_HOME/)
+  const macos = render(mod.__test.ProviderGuide({ t, toast: () => {}, guide, platform: 'macos', onPlatform: () => {}, onClose: () => {} }))
+  assert.match(macos, /macOS step/)
+  assert.match(macos, /export ENGINE_HOME/)
+})
+
 test('sampleValue follows the schema shape', () => {
   const mod = loadModule()
   const sample = mod.__test.sampleValue({
