@@ -112,6 +112,9 @@ for (const image of [
   check(existsSync(imagePath), `missing usage image ${image}`)
   if (existsSync(imagePath)) check(statSync(imagePath).size > 1000, `usage image ${image} looks empty`)
 }
+for (const match of usage.matchAll(/\((docs\/images\/usage\/[^)]+)\)/g)) {
+  check(existsSync(path.join(root, match[1])), `USAGE.md references a missing image ${match[1]}`)
+}
 
 if (failures.length) {
   console.error(`dsh-reverse-engine validation failed (${failures.length}):`)

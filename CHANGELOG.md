@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 — 2026-12-04
+
+- Correct the Tools, Clients, and Workflows screenshot references in
+  `USAGE.md` so every embedded image resolves to a shipped file.
+- Validate every `USAGE.md` image reference in `npm run check`.
+
 ## 0.1.2 — 2026-12-04
 
 - Add `USAGE.md`: a bilingual, screenshot-led walkthrough of every sidebar tab

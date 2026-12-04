@@ -43,7 +43,7 @@ use another provider. A guide is still available and explains the alternative.
 
 ### 2. Tools
 
-![Tools tab](docs/images/usage/tools.webp)
+![Tools tab](docs/images/usage/tools.png)
 
 This tab is the complete REA catalog: 274 operations, grouped into 19 families.
 
@@ -69,7 +69,7 @@ open a target and move to `inspect_artifact`, `analyze_function`, or
 
 ### 3. Clients
 
-![Clients tab](docs/images/usage/clients.webp)
+![Clients tab](docs/images/usage/clients.png)
 
 This tab registers the same local REA engine with agents from other vendors.
 
@@ -92,7 +92,7 @@ process, and REA sessions are stateful.
 
 ### 4. Workflows
 
-![Workflows tab](docs/images/usage/workflows.webp)
+![Workflows tab](docs/images/usage/workflows.png)
 
 REA ships six guided investigation recipes: `investigate_feature`,
 `compare_application_versions`, `verify_reconstruction`, `trace_crash`,
@@ -205,7 +205,7 @@ Hopper），不是插件故障，请改用其他引擎；安装教程里也给�
 
 ### 2. 工具
 
-![工具页](docs/images/usage/tools.webp)
+![工具页](docs/images/usage/tools.png)
 
 此页是完整的 REA 工具目录：274 个操作、19 个工具族。
 
@@ -226,7 +226,7 @@ Hopper），不是插件故障，请改用其他引擎；安装教程里也给�
 
 ### 3. 客户端
 
-![客户端页](docs/images/usage/clients.webp)
+![客户端页](docs/images/usage/clients.png)
 
 此页把同一个本地 REA 引擎注册到其他厂商的 Agent。
 
@@ -248,7 +248,7 @@ Hopper），不是插件故障，请改用其他引擎；安装教程里也给�
 
 ### 4. 工作流
 
-![工作流页](docs/images/usage/workflows.webp)
+![工作流页](docs/images/usage/workflows.png)
 
 REA 内置 6 个引导式调查流程：`investigate_feature`、
 `compare_application_versions`、`verify_reconstruction`、`trace_crash`、
