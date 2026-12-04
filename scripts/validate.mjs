@@ -26,6 +26,7 @@ for (const file of [
   'icon.svg',
   'README.md',
   'README.zh-CN.md',
+  'USAGE.md',
   'CHANGELOG.md',
   'LICENSE',
   'NOTICE',
@@ -95,6 +96,22 @@ for (const id of ['ghidra', 'ida', 'hopper', 'kuna']) {
 const patch = readFileSync(path.join(root, 'cordis.patch.yml'), 'utf8')
 check(/id:\s*reverse-engineer/.test(patch), 'patch row id must be reverse-engineer')
 check(/name:\s*dsh-reverse-engine/.test(patch), 'patch row name must be dsh-reverse-engine')
+
+const usage = readFileSync(path.join(root, 'USAGE.md'), 'utf8')
+check(usage.includes('简体中文') && usage.includes('English'), 'USAGE.md needs an English/Chinese switch')
+for (const image of [
+  'overview.webp',
+  'tools.png',
+  'clients.png',
+  'workflows.png',
+  'settings-runtime.png',
+  'settings-advanced.png',
+  'logs.png',
+]) {
+  const imagePath = path.join(root, 'docs/images/usage', image)
+  check(existsSync(imagePath), `missing usage image ${image}`)
+  if (existsSync(imagePath)) check(statSync(imagePath).size > 1000, `usage image ${image} looks empty`)
+}
 
 if (failures.length) {
   console.error(`dsh-reverse-engine validation failed (${failures.length}):`)

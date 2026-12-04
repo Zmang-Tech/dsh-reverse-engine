@@ -1,5 +1,7 @@
 # dsh-reverse-engine
 
+[使用指南](USAGE.md#简体中文) · [English usage](USAGE.md#english) · [架构](docs/ARCHITECTURE.md) · [HTTP 接口](docs/CONTRACT.md)
+
 把 [REA](https://github.com/morluto/rea)（Reverse Engineer Anything）接入
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)：
 侧边栏控制台 + Agent 工具桥，用于本机逆向分析。

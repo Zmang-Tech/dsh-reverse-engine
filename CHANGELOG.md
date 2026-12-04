@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2 — 2026-12-04
+
+- Add `USAGE.md`: a bilingual, screenshot-led walkthrough of every sidebar tab
+  (Overview, Tools, Clients, Workflows, Settings, Logs), the first-investigation
+  recipe, and common problems, with English and Simplified Chinese sections and
+  a language switch.
+- Link the usage guide from both READMEs and include it in the npm package.
+
 ## 0.1.1 — 2026-12-04
 
 - Fix primary button contrast: button ink now uses the theme's inverted label

@@ -1,6 +1,6 @@
 {
   "name": "dsh-reverse-engine",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "REA reverse-engineering workspace for DeepSeek Harness: an agent-side tool bridge for 274 local analysis operations plus a sidebar console with engine status, a runnable tool catalog, and one-click MCP registration for 43 agent clients.",
   "license": "Apache-2.0",
   "author": "Zmang-Tech",
@@ -55,6 +55,7 @@
     "cordis.patch.yml",
     "README.md",
     "README.zh-CN.md",
+    "USAGE.md",
     "CHANGELOG.md",
     "LICENSE",
     "NOTICE"

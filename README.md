@@ -1,5 +1,7 @@
 # dsh-reverse-engine
 
+[Usage guide](USAGE.md) · [中文使用指南](USAGE.md#简体中文) · [Architecture](docs/ARCHITECTURE.md) · [HTTP contract](docs/CONTRACT.md)
+
 REA (**Reverse Engineer Anything**) for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness):
 a sidebar console and an agent tool bridge for local reverse engineering.
 
