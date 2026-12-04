@@ -114,8 +114,10 @@ node --test tests/*.test.mjs
 
 The Host half is plain ESM (`index.js`, `lib/`). The Client half is a
 `window.__ModuleLoader__` factory (`client.js`) with no build step. See
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the runtime bridge and
-[docs/CONTRACT.md](docs/CONTRACT.md) for the HTTP API.
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the runtime bridge,
+[docs/CONTRACT.md](docs/CONTRACT.md) for the HTTP API, and
+[docs/VERIFICATION.md](docs/VERIFICATION.md) for what was exercised in this
+release.
 
 ## License
 
