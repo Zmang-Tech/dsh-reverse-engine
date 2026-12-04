@@ -11,6 +11,7 @@ window.__ModuleLoader__.load({
     const API = '/api/rea'
     const POLL_MS = 5000
     const TOAST_MS = 4200
+    const PARAMETER_DOC_URL = 'https://github.com/Zmang-Tech/dsh-reverse-engine/blob/dev/PARAMETERS.md'
 
     const ZH = {
       'sidebar.label': '逆向工程',
@@ -96,7 +97,17 @@ window.__ModuleLoader__.load({
       'tools.allFamilies': '全部工具族',
       'tools.empty': '没有匹配的工具。换一个关键词，或选择其他工具族。',
       'tools.noSelection': '从左侧选择一个工具，查看参数并执行。',
-      'tools.schema': '输入参数',
+      'tools.schema': '输入参数 schema',
+      'tools.parameters': '参数列表',
+      'tools.fullParameterDoc': '完整参数文档',
+      'tools.paramName': '参数',
+      'tools.paramType': '类型',
+      'tools.paramRequired': '必填',
+      'tools.paramDescription': '说明',
+      'tools.paramExample': '示例',
+      'tools.requiredYes': '是',
+      'tools.requiredNo': '否',
+      'tools.noParameters': '该工具没有参数，传 {} 即可。',
       'tools.args': '参数（JSON）',
       'tools.argsError': '参数必须是有效的 JSON 对象',
       'tools.result': '执行结果',
@@ -264,6 +275,16 @@ window.__ModuleLoader__.load({
       'tools.empty': 'No tool matched. Try another word or family.',
       'tools.noSelection': 'Select a tool on the left to inspect its arguments and run it.',
       'tools.schema': 'Input schema',
+      'tools.parameters': 'Parameters',
+      'tools.fullParameterDoc': 'Full parameter reference',
+      'tools.paramName': 'Parameter',
+      'tools.paramType': 'Type',
+      'tools.paramRequired': 'Required',
+      'tools.paramDescription': 'Description',
+      'tools.paramExample': 'Example',
+      'tools.requiredYes': 'yes',
+      'tools.requiredNo': 'no',
+      'tools.noParameters': 'This tool takes no parameters; pass {}.',
       'tools.args': 'Arguments (JSON)',
       'tools.argsError': 'Arguments must be a valid JSON object',
       'tools.result': 'Result',
@@ -488,6 +509,14 @@ window.__ModuleLoader__.load({
 .re-provider-name { font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .re-provider-status { font-size: 11px; font-weight: 400; color: var(--dsw-alias-label-tertiary); }
 .re-provider-actions { flex: none; }
+.re-param-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.re-param-wrap { overflow-x: auto; border: 0.5px solid var(--dsw-alias-border-l1); border-radius: 8px; }
+.re-param-table { width: 100%; border-collapse: collapse; font-size: 11.5px; line-height: 16px; }
+.re-param-table th { text-align: left; padding: 6px 8px; color: var(--dsw-alias-label-tertiary); font-weight: 500; background: var(--dsw-alias-bg-layer-2); white-space: nowrap; }
+.re-param-table td { padding: 6px 8px; border-top: 0.5px solid var(--dsw-alias-border-l1); color: var(--dsw-alias-label-secondary); vertical-align: top; }
+.re-param-name { color: var(--dsw-alias-label-primary); font-size: 11px; }
+.re-param-allowed { margin-top: 2px; color: var(--dsw-alias-label-tertiary); font-size: 10.5px; overflow-wrap: anywhere; }
+.re-param-table code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; }
 .re-footer { display: flex; justify-content: space-between; gap: 12px; color: var(--dsw-alias-label-caption); font-size: 11px; line-height: 16px; flex-wrap: wrap; }
 .re-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .re-skeleton { height: 180px; border-radius: 12px; background: var(--dsw-alias-bg-layer-2); animation: re-pulse 1.4s ease-in-out infinite; }
@@ -719,6 +748,64 @@ window.__ModuleLoader__.load({
           h('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis' } }, props.tool.name),
           h('span', { className: 're-family' }, props.tool.family)),
         h('span', { className: 're-row-desc' }, props.tool.title || props.tool.description))
+    }
+
+    function schemaTypeLabel(schema) {
+      if (!schema || typeof schema !== 'object') return 'any'
+      if (Array.isArray(schema.enum)) return 'string'
+      if (Array.isArray(schema.anyOf)) return [...new Set(schema.anyOf.map(item => schemaTypeLabel(item)))].join(' | ')
+      if (Array.isArray(schema.oneOf)) return [...new Set(schema.oneOf.map(item => schemaTypeLabel(item)))].join(' | ')
+      if (schema.type === 'array') return 'array'
+      if (schema.type === 'object' || schema.properties) return 'object'
+      return schema.type ?? 'any'
+    }
+
+    function schemaAllowed(schema) {
+      const parts = []
+      if (Array.isArray(schema?.enum)) parts.push('enum: ' + schema.enum.join(', '))
+      if (schema?.const !== undefined) parts.push('const: ' + JSON.stringify(schema.const))
+      if (schema?.default !== undefined) parts.push('default: ' + JSON.stringify(schema.default))
+      if (typeof schema?.minimum === 'number' || typeof schema?.maximum === 'number') parts.push('range: ' + (schema.minimum ?? '-∞') + '..' + (schema.maximum ?? '∞'))
+      if (typeof schema?.pattern === 'string') parts.push('pattern: ' + schema.pattern)
+      return parts.join('; ')
+    }
+
+    function schemaRows(schema, required = new Set(), prefix = '', depth = 0) {
+      const rows = []
+      for (const [name, property] of Object.entries(schema?.properties ?? {})) {
+        const fullName = prefix ? prefix + '.' + name : name
+        rows.push({
+          name: fullName,
+          type: schemaTypeLabel(property),
+          required: required.has(name),
+          allowed: schemaAllowed(property),
+          example: JSON.stringify(sampleValue(property, 0)),
+          description: property?.description ?? '',
+        })
+        if (depth < 1 && property?.type === 'object' && property.properties) {
+          rows.push(...schemaRows(property, new Set(property.required ?? []), fullName, depth + 1))
+        }
+      }
+      return rows
+    }
+
+    function ParameterTable(props) {
+      const { t, rows } = props
+      if (!rows?.length) return h('p', { className: 're-hint' }, t('tools.noParameters'))
+      return h('div', { className: 're-param-wrap' },
+        h('table', { className: 're-param-table' },
+          h('thead', null, h('tr', null,
+            h('th', null, t('tools.paramName')),
+            h('th', null, t('tools.paramType')),
+            h('th', null, t('tools.paramRequired')),
+            h('th', null, t('tools.paramDescription')),
+            h('th', null, t('tools.paramExample')))),
+          h('tbody', null, rows.map(row => h('tr', { key: row.name },
+            h('td', null, h('code', { className: 're-param-name' }, row.name)),
+            h('td', null, row.type, row.allowed ? h('div', { className: 're-param-allowed' }, row.allowed) : null),
+            h('td', null, row.required ? t('tools.requiredYes') : t('tools.requiredNo')),
+            h('td', null, row.description || '—'),
+            h('td', null, h('code', null, row.example)))))))
     }
 
     function ProviderGuide(props) {
@@ -1037,7 +1124,11 @@ window.__ModuleLoader__.load({
                 h('div', { className: 're-checks', style: { marginBottom: '12px' } },
                   tool.annotations?.readOnlyHint ? h(Chip, { tone: 'success', dot: false }, t('tools.readOnly')) : null,
                   tool.annotations?.destructiveHint ? h(Chip, { tone: 'warn', dot: false }, t('tools.destructive')) : null),
-                h('details', { className: 're-details' },
+                h('div', { className: 're-param-head' },
+                  h('p', { className: 're-guide-label' }, t('tools.parameters')),
+                  h('a', { className: 're-link', href: PARAMETER_DOC_URL, target: '_blank', rel: 'noreferrer' }, t('tools.fullParameterDoc'))),
+                h(ParameterTable, { t, rows: schemaRows(tool.inputSchema, new Set(tool.inputSchema?.required ?? [])) }),
+                h('details', { className: 're-details', style: { marginTop: '10px' } },
                   h('summary', null, t('tools.schema')),
                   h('pre', { className: 're-pre re-pre-short', style: { marginTop: '8px' } }, JSON.stringify(tool.inputSchema, null, 2))),
                 h('div', { style: { height: '12px' } }),
@@ -1278,8 +1369,20 @@ window.__ModuleLoader__.load({
             : h(Card, { title: current.title || current.name, subtitle: current.description },
                 current.arguments?.length
                   ? h('div', { style: { marginBottom: '12px' } },
-                      h('p', { className: 're-label' }, t('workflows.argumentsTitle')),
-                      h('div', { className: 're-checks' }, current.arguments.map(argument => h(Chip, { key: argument.name, tone: 'idle', dot: false }, argument.name + (argument.required ? ' *' : '')))))
+                      h('div', { className: 're-param-head' },
+                        h('p', { className: 're-label' }, t('workflows.argumentsTitle')),
+                        h('a', { className: 're-link', href: PARAMETER_DOC_URL, target: '_blank', rel: 'noreferrer' }, t('tools.fullParameterDoc'))),
+                      h(ParameterTable, {
+                        t,
+                        rows: current.arguments.map(argument => ({
+                          name: argument.name,
+                          type: 'string',
+                          required: argument.required === true,
+                          allowed: '',
+                          example: '""',
+                          description: argument.description ?? '',
+                        })),
+                      }))
                   : null,
                 h(Field, { label: t('workflows.args') },
                   h('textarea', { className: 're-textarea', value: args, onChange: event => setArgs(event.target.value), spellCheck: false })),

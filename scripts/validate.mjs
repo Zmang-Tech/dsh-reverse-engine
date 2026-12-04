@@ -27,6 +27,7 @@ for (const file of [
   'README.md',
   'README.zh-CN.md',
   'USAGE.md',
+  'PARAMETERS.md',
   'CHANGELOG.md',
   'LICENSE',
   'NOTICE',
@@ -35,6 +36,7 @@ for (const file of [
   'lib/rea-catalog.json',
   'lib/rea-clients.json',
   'lib/provider-guides.json',
+  'lib/param-descriptions.json',
   'docs/ARCHITECTURE.md',
   'docs/CONTRACT.md',
 ]) {
@@ -115,6 +117,15 @@ for (const image of [
 for (const match of usage.matchAll(/\((docs\/images\/usage\/[^)]+)\)/g)) {
   check(existsSync(path.join(root, match[1])), `USAGE.md references a missing image ${match[1]}`)
 }
+
+const parameters = JSON.parse(readFileSync(path.join(root, 'lib/param-descriptions.json'), 'utf8'))
+check(Object.keys(parameters.tools ?? {}).length >= 150, 'parameter descriptions need per-tool coverage')
+check(Object.keys(parameters.global ?? {}).length >= 300, 'parameter descriptions need a global fallback')
+const parametersDoc = readFileSync(path.join(root, 'PARAMETERS.md'), 'utf8')
+check(parametersDoc.includes('简体中文') && parametersDoc.includes('English'), 'PARAMETERS.md needs an English/Chinese switch')
+check((parametersDoc.match(/^#### `/gm) ?? []).length >= 274, 'PARAMETERS.md needs every tool')
+check(parametersDoc.includes('Guided workflows') && parametersDoc.includes('引导式工作流'), 'PARAMETERS.md needs the workflow section')
+check(/capture_adb_screen[\s\S]{0,600}captured PNG/.test(parametersDoc), 'PARAMETERS.md needs per-tool descriptions')
 
 if (failures.length) {
   console.error(`dsh-reverse-engine validation failed (${failures.length}):`)

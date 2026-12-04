@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.4 — 2026-12-04
+
+- Add `PARAMETERS.md`: a complete, field-by-field reference for all 274 tools
+  and all six guided workflows, with an English/Simplified Chinese switch,
+  types, required flags, enums/defaults, examples, and descriptions.
+- Fill the compact MCP schema's missing parameter descriptions from the pinned
+  REA CLI manifest (178 per-tool maps plus a 418-entry fallback), so the UI,
+  `PARAMETERS.md`, and the generated samples explain what to type.
+- Show a parameter table in the Tools and Workflows tabs with type, required,
+  description, and example, plus a link to the full reference.
+- Cover the parameter map and generated reference with tests (36 total) and
+  validate that `PARAMETERS.md` ships every tool.
+
 ## 0.1.3 — 2026-12-04
 
 - Correct the Tools, Clients, and Workflows screenshot references in

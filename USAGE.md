@@ -1,6 +1,6 @@
 # dsh-reverse-engine usage guide
 
-**English** · [简体中文](#简体中文) · [README](README.md) · [中文 README](README.zh-CN.md)
+**English** · [简体中文](#简体中文) · [Parameter reference](PARAMETERS.md) · [README](README.md) · [中文 README](README.zh-CN.md)
 
 This guide walks through every tab of the **Reverse engineering** panel and the
 smallest workflow that produces real evidence. Screenshots were taken on
@@ -45,7 +45,7 @@ use another provider. A guide is still available and explains the alternative.
 
 ![Tools tab](docs/images/usage/tools.png)
 
-This tab is the complete REA catalog: 274 operations, grouped into 19 families.
+This tab is the complete REA catalog: 274 operations, grouped into 19 families. The full field-by-field reference for every tool is [PARAMETERS.md](PARAMETERS.md) (English and 简体中文).
 
 1. Search by tool name or description, or narrow the list with the family
    selector. The counter under the selector shows how many tools match.
@@ -94,7 +94,7 @@ process, and REA sessions are stateful.
 
 ![Workflows tab](docs/images/usage/workflows.png)
 
-REA ships six guided investigation recipes: `investigate_feature`,
+REA ships six guided investigation recipes. Every argument is listed in [PARAMETERS.md](PARAMETERS.md#guided-workflows) with type, required flag, and description. The recipes are `investigate_feature`,
 `compare_application_versions`, `verify_reconstruction`, `trace_crash`,
 `audit_residual_unknowns`, and `prepare_bounded_process_capture`.
 
@@ -207,7 +207,7 @@ Hopper），不是插件故障，请改用其他引擎；安装教程里也给�
 
 ![工具页](docs/images/usage/tools.png)
 
-此页是完整的 REA 工具目录：274 个操作、19 个工具族。
+此页是完整的 REA 工具目录：274 个操作、19 个工具族。每个工具的全部字段见 [PARAMETERS.md](PARAMETERS.md)（中英文切换）。
 
 1. 按工具名或描述搜索，或用工具族下拉框过滤；下方计数显示匹配数量。
 2. 选择工具。右侧显示描述、风险提示、可展开的输入 schema，以及按 schema
@@ -250,7 +250,7 @@ Hopper），不是插件故障，请改用其他引擎；安装教程里也给�
 
 ![工作流页](docs/images/usage/workflows.png)
 
-REA 内置 6 个引导式调查流程：`investigate_feature`、
+REA 内置 6 个引导式调查流程；每个参数的类型、是否必填和说明见 [PARAMETERS.md](PARAMETERS.md#引导式工作流)。流程包括 `investigate_feature`、
 `compare_application_versions`、`verify_reconstruction`、`trace_crash`、
 `audit_residual_unknowns`、`prepare_bounded_process_capture`。
 

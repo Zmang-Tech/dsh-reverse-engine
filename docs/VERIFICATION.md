@@ -7,8 +7,8 @@ This release was exercised on Windows 11 with DeepSeek Harness Desktop
 
 | Check | Result |
 |---|---|
-| `node --test tests/` | 33 passing tests: engine handshake/catalog/call/timeout/cancel, settings, catalog search and exposure, JSON routes, Host registration, client module and dictionaries, provider-guide structure and rendering |
-| `node scripts/validate.mjs` | Package manifest, exports, locales, icon, catalog metadata, client list, provider guides, and patch validated |
+| `node --test tests/` | 36 passing tests: engine handshake/catalog/call/timeout/cancel, settings, catalog search and exposure, JSON routes, Host registration, client module and dictionaries, provider-guide structure and rendering, parameter descriptions and the generated reference |
+| `node scripts/validate.mjs` | Package manifest, exports, locales, icon, catalog metadata, client list, provider guides, parameter descriptions, `PARAMETERS.md` coverage, usage images, and patch validated |
 | `npm pack` | 27 files, about 70 kB tarball, no tests or scratch files |
 | Packaged install | `npm install ./dsh-reverse-engine-0.1.0.tgz` in a clean consumer project installed 34 packages and resolved `rea-agents` 7.0.0 through the plugin's dependency |
 | React + jsdom harness | Mounted the real client module with real React: Overview, Tools, Clients, Workflows, Settings, and Logs tabs render; a tool runs and shows its structured result |

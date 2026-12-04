@@ -37,7 +37,7 @@ jobs:
           folder="dsh-reverse-engine-$version"
           mkdir -p "dist/$folder"
           cp -R index.js client.js lib locale docs cordis.patch.yml icon.svg \
-            package.json README.md README.zh-CN.md USAGE.md CHANGELOG.md LICENSE NOTICE "dist/$folder/"
+            package.json README.md README.zh-CN.md USAGE.md PARAMETERS.md CHANGELOG.md LICENSE NOTICE "dist/$folder/"
           cd dist
           zip -r "dsh-reverse-engine-v$version.zip" "$folder"
           cd ..
