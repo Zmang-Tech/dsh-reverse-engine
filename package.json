@@ -1,9 +1,12 @@
 {
   "name": "dsh-reverse-engine",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "REA reverse-engineering workspace for DeepSeek Harness: an agent-side tool bridge for 274 local analysis operations plus a sidebar console with engine status, a runnable tool catalog, and one-click MCP registration for 43 agent clients.",
   "license": "Apache-2.0",
-  "author": "Zmang-Tech",
+  "author": {
+    "name": "Zmang-Tech",
+    "url": "https://github.com/Zmang-Tech"
+  },
   "type": "module",
   "main": "index.js",
   "icon": "./icon.svg",

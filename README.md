@@ -54,7 +54,7 @@ npm install dsh-reverse-engine
 # Plugins → Add plugin → choose this directory
 
 # Offline zip
-# Upload dist/dsh-reverse-engine-v0.1.6.zip, or extract it and add the folder.
+# Upload dist/dsh-reverse-engine-v0.1.7.zip, or extract it and add the folder.
 # The zip uses POSIX entry names; zips made with Windows Compress-Archive are
 # rejected by the upload validator as unsafe paths.
 ```
@@ -127,6 +127,10 @@ The Host half is plain ESM (`index.js`, `lib/`). The Client half is a
 [docs/CONTRACT.md](docs/CONTRACT.md) for the HTTP API, and
 [docs/VERIFICATION.md](docs/VERIFICATION.md) for what was exercised in this
 release.
+
+## Author
+
+[Zmang-Tech](https://github.com/Zmang-Tech)
 
 ## License
 

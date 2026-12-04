@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.7 — 2026-12-04
+
+- Normalize the published author metadata to **Zmang-Tech**: `package.json`
+  now uses an author object with the organization URL, and `LICENSE` carries
+  the `Copyright 2026 Zmang-Tech` line (the Apache-2.0 text is unchanged).
+- Make future commits in this checkout use the `Zmang-Tech` identity; existing
+  history is preserved so published tags and the market's commit reference stay
+  valid.
+- Rebuild the POSIX plugin zip and publish `0.1.7`.
+
 ## 0.1.6 — 2026-12-04
 
 - Document the offline-zip install path and why the POSIX zip is required; the

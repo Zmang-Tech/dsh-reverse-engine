@@ -49,7 +49,7 @@ npm install dsh-reverse-engine
 # 插件 → 添加插件 → 选择本目录
 
 # 离线 zip
-# 上传 dist/dsh-reverse-engine-v0.1.6.zip，或解压后添加文件夹。
+# 上传 dist/dsh-reverse-engine-v0.1.7.zip，或解压后添加文件夹。
 # 该 zip 使用 POSIX 路径；Windows Compress-Archive 生成的 zip 会被上传
 # 校验器判定为不安全路径。
 ```
@@ -111,6 +111,10 @@ Host 半部分是普通 ESM（`index.js`、`lib/`）；Client 半部分是
 `window.__ModuleLoader__` 工厂（`client.js`），无需构建。运行时桥见
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)，HTTP API 见
 [docs/CONTRACT.md](docs/CONTRACT.md)。
+
+## 作者
+
+[Zmang-Tech](https://github.com/Zmang-Tech)
 
 ## 许可
 
