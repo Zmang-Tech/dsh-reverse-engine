@@ -43,7 +43,7 @@ use another provider. A guide is still available and explains the alternative.
 
 ### 2. Tools
 
-![Tools tab](docs/images/usage/tools.png)
+![Tools tab](docs/images/usage/tools.webp)
 
 This tab is the complete REA catalog: 274 operations, grouped into 19 families. The full field-by-field reference for every tool is [PARAMETERS.md](PARAMETERS.md) (English and 简体中文).
 
@@ -69,7 +69,7 @@ open a target and move to `inspect_artifact`, `analyze_function`, or
 
 ### 3. Clients
 
-![Clients tab](docs/images/usage/clients.png)
+![Clients tab](docs/images/usage/clients.webp)
 
 This tab registers the same local REA engine with agents from other vendors.
 
@@ -110,7 +110,7 @@ to call and how to preserve Evidence and unknowns.
 
 ### 5. Settings
 
-![Settings runtime](docs/images/usage/settings-runtime.png)
+![Settings runtime](docs/images/usage/settings-runtime.webp)
 
 ![Settings advanced](docs/images/usage/settings-advanced.png)
 
@@ -205,7 +205,7 @@ Hopper），不是插件故障，请改用其他引擎；安装教程里也给�
 
 ### 2. 工具
 
-![工具页](docs/images/usage/tools.png)
+![工具页](docs/images/usage/tools.webp)
 
 此页是完整的 REA 工具目录：274 个操作、19 个工具族。每个工具的全部字段见 [PARAMETERS.md](PARAMETERS.md)（中英文切换）。
 
@@ -226,7 +226,7 @@ Hopper），不是插件故障，请改用其他引擎；安装教程里也给�
 
 ### 3. 客户端
 
-![客户端页](docs/images/usage/clients.png)
+![客户端页](docs/images/usage/clients.webp)
 
 此页把同一个本地 REA 引擎注册到其他厂商的 Agent。
 
@@ -264,7 +264,7 @@ Evidence 与未知项。
 
 ### 5. 设置
 
-![设置页运行时](docs/images/usage/settings-runtime.png)
+![设置页运行时](docs/images/usage/settings-runtime.webp)
 
 ![设置页高级项](docs/images/usage/settings-advanced.png)
 

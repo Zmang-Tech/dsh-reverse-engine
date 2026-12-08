@@ -49,7 +49,7 @@ npm install dsh-reverse-engine
 # 插件 → 添加插件 → 选择本目录
 
 # 离线 zip
-# 上传 dist/dsh-reverse-engine-v0.1.7.zip，或解压后添加文件夹。
+# 上传 dist/dsh-reverse-engine-v0.1.8.zip，或解压后添加文件夹。
 # 该 zip 使用 POSIX 路径；Windows Compress-Archive 生成的 zip 会被上传
 # 校验器判定为不安全路径。
 ```

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.8 — 2026-12-08
+
+- Refresh all usage screenshots from the current console: Overview, Tools
+  (including the new parameter table), Clients, Workflows (including workflow
+  arguments), Settings, and Logs.
+- Store the image-heavy tabs as WebP and update `USAGE.md` (English and
+  Simplified Chinese) plus the image validation list to the new filenames.
+
 ## 0.1.7 — 2026-12-04
 
 - Normalize the published author metadata to **Zmang-Tech**: `package.json`

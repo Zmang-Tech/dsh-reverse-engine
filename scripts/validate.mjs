@@ -103,10 +103,10 @@ const usage = readFileSync(path.join(root, 'USAGE.md'), 'utf8')
 check(usage.includes('简体中文') && usage.includes('English'), 'USAGE.md needs an English/Chinese switch')
 for (const image of [
   'overview.webp',
-  'tools.png',
-  'clients.png',
+  'tools.webp',
+  'clients.webp',
   'workflows.png',
-  'settings-runtime.png',
+  'settings-runtime.webp',
   'settings-advanced.png',
   'logs.png',
 ]) {
